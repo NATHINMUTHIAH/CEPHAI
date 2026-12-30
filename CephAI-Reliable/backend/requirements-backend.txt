@@ -1,0 +1,4 @@
+# Additional backend dependencies for the CephAI-Reliable FastAPI server.
+# Install alongside the root ../requirements.txt using:
+#   python -m pip install -c ../requirements.txt -r requirements-backend.txt
+fastapi==0.170.4

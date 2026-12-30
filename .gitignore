@@ -1,0 +1,35 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment files & secrets (keep *.env.example)
+.env
+.env.*
+!.env.example
+*.local
+
+# Frontend dependencies & build artifacts
+node_modules/
+CephAI-Reliable/frontend/dist/
+*.tsbuildinfo
+
+# Large pretrained ONNX detector weights (~227 MB; exceeds GitHub 100 MB limit)
+# Keep weights locally in cephtrace-research/models/stage0 and stage1.
+cephtrace-research/models/**/*.onnx
+*.onnx.data
+
+# Temporary / OS / IDE files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

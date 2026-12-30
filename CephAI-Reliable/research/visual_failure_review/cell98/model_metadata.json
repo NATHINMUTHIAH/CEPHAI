@@ -1,0 +1,50 @@
+{
+  "project": "CephAI-Reliable",
+  "artifact_name": "landmark_geometry_rf",
+  "artifact_status": "experimental_research_candidate",
+  "model_type": "RandomForestClassifier",
+  "training_source": "Cell82 validation geometry dataset",
+  "training_images": 150,
+  "training_rows": 3450,
+  "landmark_count": 23,
+  "target_definition": "mean_expert_error_px > 50",
+  "target_threshold_px": 50,
+  "numeric_features": [
+    "confidence",
+    "brightness",
+    "contrast",
+    "blur_score",
+    "log_total_pixels",
+    "geometry_landmark_mean",
+    "geometry_landmark_median",
+    "geometry_landmark_p90",
+    "geometry_landmark_max",
+    "geometry_landmark_pairs_over_3",
+    "geometry_landmark_pairs_over_5"
+  ],
+  "categorical_features": [
+    "landmark"
+  ],
+  "feature_count": 12,
+  "feature_transformations": {
+    "log_total_pixels": "np.log1p(total_pixels.clip(lower=1))"
+  },
+  "model_parameters": {
+    "n_estimators": 200,
+    "min_samples_leaf": 3,
+    "max_features": "sqrt",
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "probability_interpretation": "Uncalibrated model score; not a clinical probability.",
+  "evaluation_note": "Grouped OOF validation results are reported in Cell97. In-sample training scores are not generalisation metrics.",
+  "software": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "joblib": "1.6.0"
+  },
+  "model_sha256": "3c580fd7bb4070645d5729d093348430999dac881050097dab6db7c3cd5b35a7"
+}
